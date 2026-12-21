@@ -1,0 +1,19 @@
+name: Repo Hygiene Check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required files
+        run: |
+          for f in AGENT.md intents.md product-template.md content-calendar.csv landing-page.html replies-faq.md approval-checklist.md schemas/output-contract.json; do
+            test -f "$f" || (echo "Missing $f" && exit 1)
+          done
+      - name: Basic secret pattern scan
+        run: |
+          if grep -rnE "(AIza[0-9A-Za-z\-_]{35}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{36})" . --exclude-dir=.git --exclude-dir=.github; then
+            echo "Possible secret detected!"
+            exit 1
+          fi
+          
