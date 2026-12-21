@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentOutputContract",
+  "type": "object",
+  "required": ["status", "intent", "language", "draft", "requires_human_approval"],
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["draft", "needs_review", "blocked"]
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "enum": ["bn", "en"]
+    },
+    "draft": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "requires_human_approval": {
+      "type": "boolean",
+      "const": true
+    }
+  }
+}
